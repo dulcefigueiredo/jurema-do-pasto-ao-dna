@@ -9,23 +9,39 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- Tela intermediária: o menu não é exibido enquanto o aparelho estiver em retrato. -->
-  <section class="orientation-gate" id="orientationGate" aria-labelledby="gateTitle">
-    <div class="gate-card">
-      <img class="gate-mascot" src="assets/jurema-personagem.png" alt="Jurema" draggable="false">
-      <div class="gate-brand">JUREMA <span>• DO PASTO AO DNA</span></div>
-      <h1 id="gateTitle">Prepare-se para a aventura!</h1>
-      <div class="phone-art" aria-label="Gire o celular da posição vertical para a horizontal">
-        <div class="phone-step"><span class="phone-portrait" aria-hidden="true">▯</span><small>Em pé</small></div>
-        <b aria-hidden="true">↻</b>
-        <div class="phone-step"><span class="phone-landscape" aria-hidden="true">▭</span><small>Deitado</small></div>
-      </div>
-      <p>Para aproveitar melhor o jogo, gire seu celular para a posição horizontal.</p>
-      <button class="gate-button" id="tryLandscape" type="button">Clique aqui</button>
-      <p class="gate-help" id="gateHelp" role="status" aria-live="polite">Se a tela não girar automaticamente, ative a rotação automática do aparelho e vire-o para a horizontal.</p>
+<!-- Tela intermediária: orientação do aparelho -->
+<section class="orientation-gate" id="orientationGate" aria-labelledby="gateTitle">
+  <div class="gate-card">
+  <div class="gate-brand">JUREMA <span>• DO PASTO AO DNA</span></div>
+    <img class="gate-mascot"src="assets/jurema-personagem.png" alt="Jurema" draggable="false">
+    <h1 id="gateTitle">Prepare-se para a aventura!</h1>
+    <div class="phone-art" aria-label="Gire o celular da posição vertical para a horizontal">
+    <div class="phone-step">
+      <svg class="phone-portrait" viewBox="0 0 60 100" role="img" aria-label="Celular em pé">
+        <rect x="7" y="2" width="46" height="96" rx="8" fill="#fffdf3" stroke="#286b3b" stroke-width="4"/>
+        <rect x="12" y="12" width="36" height="72" rx="2" fill="#e9f3dc"/>
+        <circle cx="30" cy="91" r="2.5" fill="#286b3b"/>
+      </svg>
+        <small>Em pé</small>
     </div>
-  </section>
-
+    <b aria-hidden="true">↻</b>
+    <div class="phone-step">
+      <svg class="phone-landscape" viewBox="0 0 100 60" role="img" aria-label="Celular deitado">
+        <rect x="2" y="7" width="96" height="46" rx="8" fill="#fffdf3" stroke="#286b3b" stroke-width="4"/>
+        <rect x="12" y="12" width="76" height="36" rx="2" fill="#e9f3dc"/>
+        <circle cx="92" cy="30" r="2.5" fill="#286b3b"/>
+      </svg>
+        <small>Deitado</small>
+    </div>
+    </div>
+    <p>Para aproveitar melhor o jogo, gire seu celular para a posição horizontal.</p>
+    <button class="gate-button" id="tryLandscape" type="button">Clique aqui</button>
+    <p class="gate-help" id="gateHelp" role="status" aria-live="polite">
+      Se a tela não girar automaticamente, ative a rotação automática do aparelho e vire-o para a horizontal.
+    </p>
+  </div>
+</section>
+  
   <main class="game-viewport" id="gameViewport" aria-label="Menu inicial Jurema: do pasto ao DNA">
     <section class="game-stage">
       <img class="scene" src="assets/cenario.png" alt="Paisagem ilustrada com pasto, árvore e laboratório de Ciências">
