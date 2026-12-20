@@ -1,132 +1,83 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#1d6635">
-  <meta name="description" content="Jurema: do pasto ao DNA — uma aventura pelo universo da Ciência.">
-  <title>Jurema | Do pasto ao DNA</title>
-  <style>
-    :root{
-      --green:#176b32; --green-dark:#124d28; --lime:#62b92e;
-      --blue:#168bd0; --cream:#fff7df; --ink:#173b25;
-      --wood:#b96d25; --shadow:0 8px 22px #173b2530;
-    }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;background:#f8f2dc;color:var(--ink);font-family:ui-rounded,"Trebuchet MS",Arial,sans-serif}
-    button,a{font:inherit}
-    .hero{position:relative;max-width:1600px;margin:auto;overflow:hidden;background:#7bc8e9}
-    .scene{display:block;width:100%;height:auto}
-    .desktop-actions{position:absolute;left:41.7%;top:43.5%;width:27%;display:grid;gap:2.2%;height:24%}
-    .hotspot{display:block;border:0;border-radius:999px;background:transparent;cursor:pointer;min-height:0}
-    .hotspot:focus-visible{outline:4px solid #fff;outline-offset:3px}
-    .mobile-actions{display:none}
-    .below{background:var(--cream);padding:54px 22px 64px;text-align:center}
-    .eyebrow{margin:0 0 10px;text-transform:uppercase;letter-spacing:.14em;font-weight:900;color:#39714a}
-    h1{font-size:clamp(2rem,5vw,3.4rem);margin:0 0 12px;color:var(--green-dark)}
-    .intro{max-width:760px;margin:0 auto 30px;font-size:clamp(1rem,2vw,1.2rem);line-height:1.65}
-    .feature-grid{max-width:1050px;margin:34px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-    .feature{background:#fffdf4;border:2px solid #e6d7a9;border-radius:22px;padding:24px 18px;box-shadow:var(--shadow)}
-    .feature .emoji{font-size:2rem}
-    .feature h2{font-size:1.2rem;margin:10px 0 7px;color:var(--green-dark)}
-    .feature p{margin:0;line-height:1.5}
-    .access{display:none;position:fixed;inset:0;background:#102719b8;z-index:5;align-items:center;justify-content:center;padding:18px}
-    .access.open{display:flex}
-    .dialog{width:min(440px,100%);background:#fff9e8;border:4px solid #d59a47;border-radius:24px;padding:28px;box-shadow:0 20px 60px #0005;text-align:center}
-    .dialog h2{margin:0 0 10px;color:var(--green-dark)}
-    .dialog p{line-height:1.55}
-    .dialog-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
-    .pill{border:0;border-radius:999px;padding:13px 22px;font-weight:800;cursor:pointer}
-    .primary{background:var(--green);color:white}
-    .secondary{background:#e8dfc5;color:#244b31}
-    .pill:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-    footer{text-align:center;padding:20px;background:#1c5831;color:#fff8df;font-size:.9rem}
-    @media(max-width:700px){
-      .desktop-actions{display:none}
-      .mobile-actions{display:flex;flex-direction:column;gap:12px;padding:18px 20px 28px;background:linear-gradient(#e9f4d5,#fff3d3);align-items:center}
-      .mobile-actions button{width:min(340px,100%);padding:15px 20px;border:0;border-radius:999px;color:white;font-weight:900;font-size:1.05rem;box-shadow:0 5px 0 #174c2b55}
-      .mobile-actions .student{background:#239b3b}
-      .mobile-actions .teacher{background:#087fc0}
-      .below{padding:38px 18px 48px}
-      .feature-grid{grid-template-columns:1fr;gap:12px;margin-top:24px}
-      .feature{padding:20px}
-    }
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#176b32">
+<title>Jurema — do pasto ao DNA</title>
+<style>
+*{box-sizing:border-box}
+:root{--green:#176b32;--blue:#087fc0;--gold:#d99435;--cream:#fff8e6}
+body{margin:0;background:#78c7e9;font-family:"Trebuchet MS",Arial,sans-serif}
+.stage{position:relative;width:100%;max-width:1536px;margin:0 auto;line-height:0}
+.scene{display:block;width:100%;height:auto}
+.hotspot{position:absolute;display:block;border:0;background:transparent;border-radius:22px;cursor:pointer;padding:0;line-height:normal}
+.hotspot:focus-visible{outline:4px solid white;outline-offset:3px;background:#ffffff20}
+.student{left:42%;top:44.5%;width:26%;height:11%}
+.teacher{left:42%;top:59.5%;width:26%;height:11%}
+.worlds{left:82.5%;top:62%;width:16.5%;height:9%}
+.missions{left:82.5%;top:73.5%;width:16.5%;height:9%}
+.knowledge{left:82.5%;top:85%;width:16.5%;height:9%}
+.hint{position:absolute;left:50%;bottom:2%;transform:translateX(-50%);background:#174d2bdc;color:white;border-radius:999px;padding:8px 14px;font-size:clamp(10px,1.2vw,15px);line-height:1.2;white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none}
+.stage:hover .hint{opacity:1}
+.modal{display:none;position:fixed;inset:0;z-index:10;background:#102719b8;align-items:center;justify-content:center;padding:18px;line-height:normal}
+.modal.open{display:flex}
+.dialog{width:min(460px,100%);background:var(--cream);border:4px solid var(--gold);border-radius:24px;padding:28px 24px;box-shadow:0 20px 60px #0005;text-align:center;color:#21452b}
+.dialog .symbol{font-size:2.5rem;margin-bottom:8px}
+.dialog h2{font-size:1.5rem;margin:0 0 10px;color:#14552b}
+.dialog p{line-height:1.55;margin:0}
+.dialog-actions{display:flex;justify-content:center;gap:10px;margin-top:20px}
+.btn{border:0;border-radius:999px;padding:12px 24px;font-weight:800;cursor:pointer}
+.close{background:#e7dec4;color:#21452b}
+@media(max-width:600px){
+ .stage{width:100%}
+ .hotspot{border-radius:12px}
+ .hint{display:none}
+ .dialog{padding:24px 18px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
 </head>
 <body>
-  <main>
-    <section class="hero" aria-label="Jurema: uma aventura pelo universo da Ciência">
-      <img class="scene" src="assets/jurema-cenario.png" alt="Cenário ilustrado da Jurema: uma vaca palito no pasto, um caminho e um laboratório de Ciências ao fundo.">
-      <!-- Áreas clicáveis alinhadas aos botões ilustrados da arte, apenas em telas maiores. -->
-      <div class="desktop-actions" aria-label="Acessos principais">
-        <button class="hotspot" aria-label="Sou estudante" data-access="estudante"></button>
-        <button class="hotspot" aria-label="Sou professor" data-access="professor"></button>
-      </div>
-    </section>
+<main class="stage" aria-label="Menu interativo da Jurema">
+ <img class="scene" src="assets/jurema-cenario.png" alt="Jurema no pasto diante do caminho que leva ao laboratório de Ciências. A imagem contém placas e botões de navegação.">
+ <button class="hotspot student" data-key="student" aria-label="Sou estudante" title="Sou estudante"></button>
+ <button class="hotspot teacher" data-key="teacher" aria-label="Sou professor" title="Sou professor"></button>
+ <button class="hotspot worlds" data-key="worlds" aria-label="Explorar mundos" title="Explorar mundos"></button>
+ <button class="hotspot missions" data-key="missions" aria-label="Realizar missões" title="Realizar missões"></button>
+ <button class="hotspot knowledge" data-key="knowledge" aria-label="Conquistar conhecimento" title="Conquistar conhecimento"></button>
+ <div class="hint" aria-hidden="true">Toque nos elementos do cenário para explorar</div>
+</main>
 
-    <nav class="mobile-actions" aria-label="Acessos principais">
-      <button class="student" data-access="estudante">🎓 Sou Estudante</button>
-      <button class="teacher" data-access="professor">📚 Sou Professor</button>
-    </nav>
-
-    <section class="below" id="aventura">
-      <p class="eyebrow">Bem-vindo à expedição</p>
-      <h1>Do pasto ao DNA!</h1>
-      <p class="intro">Explore a natureza, investigue o mundo vivo e descubra a Ciência que existe em tudo ao seu redor. A cada trilha, uma nova descoberta. A Jurema está esperando por você!</p>
-      <div class="feature-grid">
-        <article class="feature">
-          <div class="emoji" aria-hidden="true">🌎</div>
-          <h2>Explorar mundos</h2>
-          <p>Conheça os ambientes, os seres vivos e os fenômenos do nosso planeta.</p>
-        </article>
-        <article class="feature">
-          <div class="emoji" aria-hidden="true">🧪</div>
-          <h2>Realizar missões</h2>
-          <p>Investigue, resolva desafios e coloque seus conhecimentos em prática.</p>
-        </article>
-        <article class="feature">
-          <div class="emoji" aria-hidden="true">🏆</div>
-          <h2>Conquistar conhecimento</h2>
-          <p>Avance pelas trilhas e acompanhe suas descobertas científicas.</p>
-        </article>
-      </div>
-    </section>
-  </main>
-
-  <div class="access" id="accessDialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
-    <div class="dialog">
-      <h2 id="dialogTitle">A expedição está sendo preparada!</h2>
-      <p id="dialogText">O acesso e as funcionalidades desta área serão ativados na próxima etapa de desenvolvimento.</p>
-      <div class="dialog-actions">
-        <button class="pill primary" id="closeDialog">Entendi</button>
-      </div>
-    </div>
-  </div>
-
-  <footer>Jurema • Do pasto ao DNA • Uma aventura pelo universo da Ciência</footer>
-  <script>
-    const dialog = document.getElementById('accessDialog');
-    const title = document.getElementById('dialogTitle');
-    const message = document.getElementById('dialogText');
-    function openAccess(type){
-      if(type === 'estudante'){
-        title.textContent = 'Olá, explorador(a)!';
-        message.textContent = 'A área do estudante está sendo preparada. Em breve você poderá acessar suas trilhas e missões.';
-      } else {
-        title.textContent = 'Painel do professor';
-        message.textContent = 'A área do professor está sendo preparada. Em breve será possível organizar turmas, liberar missões e acompanhar o progresso.';
-      }
-      dialog.classList.add('open');
-      document.getElementById('closeDialog').focus();
-    }
-    document.querySelectorAll('[data-access]').forEach(button=>{
-      button.addEventListener('click',()=>openAccess(button.dataset.access));
-    });
-    document.getElementById('closeDialog').addEventListener('click',()=>dialog.classList.remove('open'));
-    dialog.addEventListener('click',event=>{if(event.target===dialog) dialog.classList.remove('open')});
-    document.addEventListener('keydown',event=>{if(event.key==='Escape') dialog.classList.remove('open')});
-  </script>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <section class="dialog">
+  <div class="symbol" id="modalSymbol">🌱</div>
+  <h2 id="modalTitle">Bem-vindo!</h2>
+  <p id="modalMessage"></p>
+  <div class="dialog-actions"><button class="btn close" id="closeModal">Voltar ao cenário</button></div>
+ </section>
+</div>
+<script>
+const content={
+ student:{symbol:"🎓",title:"Área do estudante",message:"Bem-vindo(a), explorador(a)! Aqui ficarão suas trilhas, atividades e missões. O acesso do estudante será ativado na próxima etapa."},
+ teacher:{symbol:"🧑‍🏫",title:"Painel do professor",message:"Neste espaço, o professor poderá organizar turmas, liberar trilhas e missões, acompanhar o progresso e consultar os resultados. O painel será desenvolvido na próxima etapa."},
+ worlds:{symbol:"🌎",title:"Explorar mundos",message:"Prepare-se para viajar pelos mundos da Ciência: Terra e Universo, vida, ambiente, corpo humano e muito mais. As trilhas serão organizadas por ano e bimestre."},
+ missions:{symbol:"🧪",title:"Realizar missões",message:"As missões vão propor investigações, desafios e atividades para aplicar o que você aprendeu. Em breve, elas estarão disponíveis nesta área."},
+ knowledge:{symbol:"🏆",title:"Conquistar conhecimento",message:"Acompanhe suas descobertas, conquistas e avanços em cada trilha. Seu progresso será registrado sem pontuar duas vezes pela mesma missão."}
+};
+const modal=document.getElementById("modal");
+document.querySelectorAll("[data-key]").forEach(el=>el.addEventListener("click",()=>{
+ const item=content[el.dataset.key];
+ document.getElementById("modalSymbol").textContent=item.symbol;
+ document.getElementById("modalTitle").textContent=item.title;
+ document.getElementById("modalMessage").textContent=item.message;
+ modal.classList.add("open");
+ document.getElementById("closeModal").focus();
+}));
+function close(){modal.classList.remove("open")}
+document.getElementById("closeModal").addEventListener("click",close);
+modal.addEventListener("click",e=>{if(e.target===modal)close()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+</script>
 </body>
 </html>
