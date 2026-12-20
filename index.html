@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#176b32">
+<title>Jurema — do pasto ao DNA</title>
+<style>
+:root{--green:#159b35;--blue:#0788ca;--wood:#e9a849;--cream:#fff8e6;--ink:#21452b}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{font-family:"Trebuchet MS",Arial,sans-serif;background:#142b20}
+.scene{position:fixed;inset:0;width:100%;height:100%;overflow:hidden}
+.backdrop{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block}
+.hotspot{position:absolute;z-index:2;display:flex;align-items:center;justify-content:center;gap:clamp(5px,1vw,14px);border:clamp(2px,.28vw,4px) solid rgba(255,255,255,.65);border-radius:999px;color:#fff;font-weight:900;text-shadow:0 1px 2px #17452a;box-shadow:0 5px 0 #0003,0 8px 18px #0002;cursor:pointer;padding:0 1.2%;line-height:1.05;text-align:center;font-size:clamp(11px,1.8vw,27px)}
+.hotspot:focus-visible{outline:4px solid #fff;outline-offset:4px}
+.hotspot:active{transform:translateY(3px);box-shadow:0 2px 0 #0003}
+.student{left:42.2%;top:44.2%;width:25.3%;height:9.8%;background:linear-gradient(#24b83d,#128c2d)}
+.teacher{left:42.2%;top:56.4%;width:25.3%;height:9.8%;background:linear-gradient(#129fe0,#0876b9)}
+.hotspot .emoji{font-size:1.2em;flex:none}
+.plank{position:absolute;z-index:2;right:1.7%;width:15.4%;height:8.4%;border:clamp(2px,.3vw,4px) solid #9a5a20;border-radius:9px;background:linear-gradient(180deg,#ffd078,#e6a044 60%,#c98232);box-shadow:inset 0 2px 0 #fff7,0 5px 0 #75451f,0 8px 12px #0003;color:#42240d;font-weight:1000;font-size:clamp(10px,1.45vw,22px);line-height:1.05;text-align:center;display:flex;align-items:center;justify-content:center;gap:5px;padding:2px;cursor:pointer;text-shadow:0 1px 0 #fff5;transform:rotate(-1deg)}
+.plank:focus-visible{outline:4px solid white;outline-offset:4px}
+.worlds{top:47.2%}.missions{top:57.1%;transform:rotate(1deg)}.knowledge{top:67.2%;transform:rotate(-1deg)}
+.plank .emoji{font-size:1.3em}
+.modal,.orientation{display:none;position:fixed;inset:0;z-index:10;background:#102719df;align-items:center;justify-content:center;padding:16px}
+.modal.open,.orientation.open{display:flex}
+.dialog{width:min(460px,94vw);max-height:90dvh;overflow:auto;background:var(--cream);border:4px solid #d99435;border-radius:22px;padding:clamp(18px,4vw,30px);box-shadow:0 20px 60px #0005;text-align:center;color:var(--ink)}
+.symbol{font-size:2.5rem;margin-bottom:8px}
+.dialog h2{font-size:clamp(1.2rem,3vw,1.55rem);margin:0 0 10px;color:#14552b}
+.dialog p{font-size:clamp(.95rem,2vw,1.05rem);line-height:1.55;margin:0}
+.actions{display:flex;justify-content:center;gap:10px;margin-top:20px;flex-wrap:wrap}
+.btn{border:0;border-radius:999px;padding:12px 22px;font-weight:800;cursor:pointer}
+.primary{background:#176b32;color:#fff}.secondary{background:#e7dec4;color:#21452b}
+@media(orientation:portrait){.orientation{display:flex}.orientation.dismissed{display:none}}
+@media(max-width:560px){.hotspot{font-size:clamp(10px,2.5vw,16px)}.plank{font-size:clamp(9px,2vw,14px);right:1.2%;width:16.5%}}
+</style>
+</head>
+<body>
+<main class="scene" aria-label="Cenário interativo da Jurema">
+ <img class="backdrop" src="assets/jurema-cenario.png" alt="Jurema no pasto diante do laboratório de Ciências.">
+ <button class="hotspot student" data-key="student"><span class="emoji">🎓</span>Sou Estudante <span>›</span></button>
+ <button class="hotspot teacher" data-key="teacher"><span class="emoji">🧑‍🏫</span>Sou Professor <span>›</span></button>
+ <button class="plank worlds" data-key="worlds"><span class="emoji">🌎</span>Explorar<br>Mundos</button>
+ <button class="plank missions" data-key="missions"><span class="emoji">🧪</span>Realizar<br>Missões</button>
+ <button class="plank knowledge" data-key="knowledge"><span class="emoji">🏆</span>Conquistar<br>Conhecimento</button>
+</main>
+<div class="orientation" id="orientation" role="dialog" aria-modal="true" aria-labelledby="orientationTitle">
+ <section class="dialog"><div class="symbol">📱 ↻</div><h2 id="orientationTitle">A Jurema fica melhor na horizontal!</h2><p>Gire o aparelho para visualizar o cenário inteiro e acessar os botões com mais conforto.</p><div class="actions"><button class="btn primary" id="landscapeBtn">Mudar para paisagem</button><button class="btn secondary" id="continueBtn">Continuar na vertical</button></div><p id="orientationHelp" style="display:none;margin-top:12px;font-size:.9rem">O navegador não autorizou a rotação automática. Gire o aparelho manualmente.</p></section>
+</div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <section class="dialog"><div class="symbol" id="modalSymbol">🌱</div><h2 id="modalTitle"></h2><p id="modalMessage"></p><div class="actions"><button class="btn secondary" id="closeModal">Voltar ao cenário</button></div></section>
+</div>
+<script>
+const data={
+student:["🎓","Área do estudante","Aqui ficarão suas trilhas, atividades e missões. O acesso do estudante será ativado na próxima etapa."],
+teacher:["🧑‍🏫","Painel do professor","Neste espaço, o professor poderá organizar turmas, liberar trilhas e missões e acompanhar o progresso. O painel será desenvolvido na próxima etapa."],
+worlds:["🌎","Explorar mundos","Viaje pelos mundos da Ciência: Terra e Universo, vida, ambiente, corpo humano e muito mais."],
+missions:["🧪","Realizar missões","Investigue, resolva desafios e aplique o que aprendeu. As missões serão disponibilizadas por ano e bimestre."],
+knowledge:["🏆","Conquistar conhecimento","Acompanhe suas descobertas e conquistas. Cada missão poderá pontuar apenas uma vez."]
+};
+const modal=document.getElementById("modal");
+document.querySelectorAll("[data-key]").forEach(b=>b.addEventListener("click",()=>{
+ const d=data[b.dataset.key];
+ document.getElementById("modalSymbol").textContent=d[0];
+ document.getElementById("modalTitle").textContent=d[1];
+ document.getElementById("modalMessage").textContent=d[2];
+ modal.classList.add("open");document.getElementById("closeModal").focus();
+}));
+const close=()=>modal.classList.remove("open");
+document.getElementById("closeModal").addEventListener("click",close);
+modal.addEventListener("click",e=>{if(e.target===modal)close()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){close();document.getElementById("orientation").classList.add("dismissed")}});
+const orientation=document.getElementById("orientation"),help=document.getElementById("orientationHelp");
+document.getElementById("landscapeBtn").addEventListener("click",async()=>{
+ try{if(!document.fullscreenElement&&document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();
+ if(screen.orientation?.lock){await screen.orientation.lock("landscape");orientation.classList.remove("open","dismissed")}else help.style.display="block";
+ }catch(e){help.style.display="block"}
+});
+document.getElementById("continueBtn").addEventListener("click",()=>orientation.classList.add("dismissed"));
+matchMedia("(orientation:portrait)").addEventListener?.("change",e=>{if(e.matches)orientation.classList.remove("dismissed");else orientation.classList.remove("open","dismissed")});
+</script>
+</body></html>
