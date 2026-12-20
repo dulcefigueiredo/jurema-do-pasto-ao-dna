@@ -1,0 +1,83 @@
+:root{color-scheme:light;--forest:#174b2a;--leaf:#27852e;--wood:#a85e22}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--forest)}
+button,input{font:inherit}
+
+/* ---------- Tela de entrada ---------- */
+.orientation-gate{position:fixed;inset:0;z-index:100;display:flex;padding:20px;overflow:auto;background:radial-gradient(ellipse at top,#c7f18c 0%,#62b449 48%,#174b2a 100%);color:#21451d}
+.gate-card{width:min(570px,96vw);margin:auto;padding:clamp(22px,5vw,34px);border:5px solid var(--wood);border-radius:28px;background:linear-gradient(145deg,#fff9df,#ffe8b4);text-align:center;box-shadow:0 18px 55px #09240f77}
+.gate-brand{font-size:clamp(17px,5vw,24px);font-weight:900;letter-spacing:2px;color:#1d7026;margin-bottom:6px}
+.gate-mascot{display:block;width:clamp(120px,32vw,170px);height:clamp(60px,16vw,85px);object-fit:contain;margin:0 auto 10px;user-select:none;pointer-events:none}
+.gate-card h1{font-size:clamp(22px,6vw,30px);line-height:1.1;margin:0 0 18px;color:#235d25}
+.phone-art{display:flex;align-items:center;justify-content:center;gap:18px;color:#276c2d;margin:0 auto 18px;max-width:440px}
+.phone-art b{font-size:30px;flex:none}
+.phone-step{width:42%;min-height:92px;border:3px solid #a8c77a;border-radius:20px;background:#fffdf1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;box-shadow:inset 0 -4px #e3edca}
+.phone-step small{font-size:14px;font-weight:800;color:#2f6a1f}
+/* Ícones desenhados em CSS (o "▯/▭" dependia da fonte do aparelho) */
+.phone-portrait,.phone-landscape{display:block;border:3px solid #1f6d24;border-radius:7px;background:#e9f4d8;position:relative}
+.phone-portrait{width:30px;height:52px}
+.phone-landscape{width:52px;height:30px}
+.phone-portrait::after,.phone-landscape::after{content:"";position:absolute;width:3px;height:3px;border-radius:50%;background:#1f6d24}
+.phone-portrait::after{bottom:3px;left:50%;transform:translateX(-50%)}
+.phone-landscape::after{right:3px;top:50%;transform:translateY(-50%)}
+.gate-text{font-size:15px;line-height:1.5;margin:0 auto 16px;max-width:430px}
+.gate-button{width:100%;min-height:54px;border:0;border-radius:999px;padding:14px 18px;background:var(--leaf);color:#fff;font-size:20px;font-weight:850;box-shadow:inset 0 -5px #14571e,0 4px 12px #0002;cursor:pointer}
+.gate-button:focus-visible{outline:4px solid #fff;outline-offset:4px}
+.gate-help{font-size:14px;line-height:1.45;color:#5d573f;margin:14px 0 0}
+
+/* ---------- Jogo (menu) ---------- */
+.game-viewport{display:none;width:100vw;height:100vh;height:100dvh;align-items:center;justify-content:center;background:#153f20;overflow:hidden}
+/* A arte mantém 16:9 e nunca é esticada. */
+.game-stage{position:relative;width:min(100vw,calc(100dvh * 16 / 9));height:min(100dvh,calc(100vw * 9 / 16));overflow:hidden;background:#72c94b;flex:none;box-shadow:0 0 40px #0003}
+.scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;user-select:none;pointer-events:none}
+.mascot{position:absolute;z-index:1;left:31%;bottom:18%;width:41%;height:40%;object-fit:contain;object-position:center bottom;pointer-events:none;user-select:none}
+.main-menu{position:absolute;inset:0;z-index:3;pointer-events:none}
+.menu-button{position:absolute;bottom:2%;width:16%;height:20%;display:block;border:0;padding:0;margin:0;background:transparent;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent;transition:transform .16s ease,filter .16s ease}
+.menu-button img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;pointer-events:none;filter:drop-shadow(0 3px 2px #174b2a55)}
+.menu-button:hover{transform:translateY(-4px);filter:brightness(1.06)}
+.menu-button:active{transform:scale(.97)}
+.menu-button:focus-visible{outline:4px solid #fff;outline-offset:2px;border-radius:18px}
+/* Posições medidas sobre a arte 16:9 (centros em 10%, 30%, 50%, 70%, 90%) */
+.student{left:2%}.teacher{left:22%}.about{left:42%}.settings{left:62%}.exit{left:82%}
+
+/* ---------- Janelas ---------- */
+.modal-backdrop{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:16px;background:#081c0dcc;overflow:auto}
+.modal-backdrop[hidden]{display:none}
+.dialog{position:relative;width:min(500px,100%);max-height:min(92dvh,760px);overflow:auto;padding:26px 24px 22px;border:5px solid var(--wood);border-radius:24px;background:linear-gradient(145deg,#fff6d9,#ffe4a5);color:#48270e;text-align:center;box-shadow:0 16px 48px #0007}
+.close-button{position:absolute;top:5px;right:12px;border:0;background:transparent;color:#62310d;font-size:30px;cursor:pointer}
+.dialog-icon{font-size:32px}
+.dialog-kicker{font-size:10px;font-weight:900;letter-spacing:1.6px;color:#4c7e2b;margin:5px 0}
+.dialog h2{margin:7px 0 10px;font-size:clamp(23px,4vw,30px);color:#286b24}
+.dialog-body p,.login-intro{font-size:15px;line-height:1.5}
+.dialog-body p{margin:9px 0}
+.primary-button{border:2px solid #1f6d24;border-radius:999px;padding:11px 28px;background:#2d8d32;color:#fff;font-weight:850;cursor:pointer}
+.primary-button:focus-visible{outline:4px solid #fff;outline-offset:3px}
+.login-dialog{text-align:left}
+.login-dialog .dialog-icon,.login-dialog .dialog-kicker,.login-dialog h2,.login-intro{text-align:center}
+.login-dialog form{display:grid;gap:8px;margin-top:15px}
+.login-dialog label{font-size:13px;font-weight:850;color:#4b351c;margin-top:5px}
+.login-dialog input{width:100%;min-height:46px;padding:10px 12px;border:2px solid #d6b77d;border-radius:12px;background:#fffdf5;color:#3c2b18;outline-color:var(--leaf)}
+.submit-button{width:100%;margin-top:8px}
+.form-feedback{min-height:18px;padding:0 5px;color:#245d28;font-weight:750;text-align:center;font-size:12px;line-height:1.4}
+.form-note{font-size:11px;line-height:1.4;color:#6c5b42;text-align:center;margin:4px 0 0}
+
+/* ---------- Troca de telas ---------- */
+body.game-ready .orientation-gate{display:none}
+body.game-ready .game-viewport{display:flex}
+
+/* Tela de entrada vista em paisagem baixa (ex.: janela pequena de computador): versão compacta */
+@media (orientation:landscape) and (max-height:600px){
+  .gate-card{padding:14px 20px}
+  .gate-mascot{height:48px;width:96px;margin-bottom:4px}
+  .phone-art{display:none}
+  .gate-card h1{font-size:22px;margin-bottom:8px}
+  .gate-text{margin-bottom:10px}
+}
+@media (orientation:landscape) and (max-height:480px){
+  .dialog{padding:17px 20px}
+  .dialog-icon{display:none}
+  .dialog h2{font-size:22px;margin:3px 0 7px}
+  .login-dialog form{gap:5px}
+  .login-dialog input{min-height:38px;padding:7px 10px}
+}
+@media (prefers-reduced-motion:reduce){.menu-button{transition:none}}
