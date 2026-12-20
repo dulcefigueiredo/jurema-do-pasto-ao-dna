@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#153f20">
+  <meta name="description" content="Jurema — do pasto ao DNA. Uma aventura pelo universo da Ciência!">
+  <title>Jurema — do pasto ao DNA</title>
+  <link rel="stylesheet" href="jurema-botoes.css">
+</head>
+<body>
+  <!-- Tela de orientação: o jogo permanece oculto enquanto o aparelho estiver em retrato. -->
+  <section class="orientation-gate" id="orientationGate" aria-labelledby="gateTitle">
+    <div class="gate-card">
+      <div class="gate-mascot" aria-hidden="true">🐄</div>
+      <p class="gate-kicker">JUREMA • DO PASTO AO DNA</p>
+      <h1 id="gateTitle">Nossa aventura precisa de mais espaço!</h1>
+      <p>Para aproveitar o cenário, os botões e as missões sem apertar a imagem, vire seu celular para a posição horizontal.</p>
+      <div class="turn-illustration" aria-hidden="true"><span>▯</span><b>↻</b><span class="landscape-phone">▭</span></div>
+      <button class="gate-button" id="tryLandscape" type="button">Estou com o celular na horizontal</button>
+      <small>Se a tela não girar, ative a rotação automática nas configurações do aparelho.</small>
+    </div>
+  </section>
+
+  <main class="game-viewport" id="gameViewport" aria-label="Menu inicial Jurema: do pasto ao DNA">
+    <section class="game-stage">
+      <img class="scene" src="assets/cenario-sem-botoes.png" alt="Paisagem da Jurema com pasto, árvore e laboratório">
+      <img class="mascot" src="assets/jurema-personagem.png" alt="Jurema, a vaca palito" draggable="false">
+      <nav class="main-menu" aria-label="Menu principal">
+        <button class="game-button student" type="button" data-login="student" aria-label="Sou Estudante"><img src="assets/btn-estudante.png" alt="Sou Estudante"></button>
+        <button class="game-button teacher" type="button" data-login="teacher" aria-label="Sou Professor"><img src="assets/btn-professor.png" alt="Sou Professor"></button>
+        <button class="game-button worlds" type="button" data-info="worlds" aria-label="Explorar Mundos"><img src="assets/placa-mundos.png" alt="Explorar Mundos"></button>
+        <button class="game-button missions" type="button" data-info="missions" aria-label="Realizar Missões"><img src="assets/placa-missoes.png" alt="Realizar Missões"></button>
+        <button class="game-button knowledge" type="button" data-info="knowledge" aria-label="Conquistar Conhecimento"><img src="assets/placa-conhecimento.png" alt="Conquistar Conhecimento"></button>
+      </nav>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="infoModal" hidden>
+    <section class="dialog info-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" type="button" data-close aria-label="Fechar">×</button>
+      <div class="modal-leaf" aria-hidden="true">🍃</div>
+      <h2 id="modalTitle">Bem-vindo!</h2><p id="modalText"></p>
+      <button class="modal-ok" type="button" data-close>Entendi</button>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="loginModal" hidden>
+    <section class="dialog login-dialog" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+      <button class="modal-close" type="button" data-close aria-label="Fechar">×</button>
+      <div class="modal-leaf" aria-hidden="true">🔬</div>
+      <p class="login-kicker">JUREMA • DO PASTO AO DNA</p>
+      <h2 id="loginTitle">Entrar na aventura</h2>
+      <p class="login-intro" id="loginIntro">Informe seus dados para acessar sua área.</p>
+      <form id="loginForm">
+        <label id="userLabel" for="loginUser">Identificação</label>
+        <input id="loginUser" name="username" autocomplete="username" required placeholder="Digite sua identificação">
+        <div id="studentFields">
+          <label for="schoolYear">Ano escolar</label>
+          <select id="schoolYear" name="schoolYear"><option value="">Selecione seu ano</option><option>6º ano</option><option>7º ano</option><option>8º ano</option><option>9º ano</option></select>
+        </div>
+        <label for="loginPassword">Senha</label>
+        <input id="loginPassword" name="password" type="password" autocomplete="current-password" required placeholder="Digite sua senha">
+        <p class="login-note" id="loginNote">A autenticação será conectada na próxima etapa de desenvolvimento.</p>
+        <button class="modal-ok login-submit" type="submit">Continuar</button>
+      </form>
+      <p class="login-feedback" id="loginFeedback" role="status" aria-live="polite"></p>
+    </section>
+  </div>
+
+  <script>
+    const info = {
+      worlds: { title: 'Explorar mundos', text: 'Prepare-se para conhecer diferentes territórios da Ciência e da Biologia. Os mundos serão organizados por ano escolar e temas de aprendizagem.' },
+      missions: { title: 'Realizar missões', text: 'Cada missão será um desafio para investigar, aplicar conhecimentos e avançar na aventura. As missões serão liberadas conforme o percurso de aprendizagem.' },
+      knowledge: { title: 'Conquistar conhecimento', text: 'Reúna suas descobertas, acompanhe suas conquistas e revise o que aprendeu ao longo da jornada Jurema: do pasto ao DNA.' }
+    };
+    const infoModal = document.getElementById('infoModal');
+    const loginModal = document.getElementById('loginModal');
+    const closeAll = () => { infoModal.hidden = true; loginModal.hidden = true; };
+    document.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', closeAll));
+    [infoModal, loginModal].forEach(modal => modal.addEventListener('click', e => { if (e.target === modal) closeAll(); }));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
+
+    document.querySelectorAll('[data-info]').forEach(button => button.addEventListener('click', () => {
+      const item = info[button.dataset.info];
+      document.getElementById('modalTitle').textContent = item.title;
+      document.getElementById('modalText').textContent = item.text;
+      infoModal.hidden = false;
+    }));
+
+    let loginRole = 'student';
+    document.querySelectorAll('[data-login]').forEach(button => button.addEventListener('click', () => {
+      loginRole = button.dataset.login;
+      const isStudent = loginRole === 'student';
+      document.getElementById('loginTitle').textContent = isStudent ? 'Entrada do estudante' : 'Entrada do professor';
+      document.getElementById('loginIntro').textContent = isStudent ? 'Entre para continuar sua jornada científica.' : 'Acesse o espaço de organização e acompanhamento das turmas.';
+      document.getElementById('userLabel').textContent = isStudent ? 'RA ou identificação do estudante' : 'E-mail ou identificação do professor';
+      document.getElementById('loginUser').placeholder = isStudent ? 'Digite seu RA ou identificação' : 'Digite seu e-mail ou identificação';
+      document.getElementById('studentFields').hidden = !isStudent;
+      document.getElementById('loginFeedback').textContent = '';
+      loginModal.hidden = false;
+      document.getElementById('loginUser').focus();
+    }));
+    document.getElementById('loginForm').addEventListener('submit', e => {
+      e.preventDefault();
+      document.getElementById('loginFeedback').textContent = 'A tela de entrada está preparada. A validação de usuário e senha será ativada quando conectarmos o sistema de autenticação.';
+    });
+
+    document.getElementById('tryLandscape').addEventListener('click', async () => {
+      try {
+        if (!document.fullscreenElement && document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen();
+        if (screen.orientation?.lock) await screen.orientation.lock('landscape');
+      } catch (_) { /* O usuário pode girar o aparelho manualmente. */ }
+    });
+  </script>
+</body>
+</html>
