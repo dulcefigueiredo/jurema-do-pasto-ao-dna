@@ -11,75 +11,57 @@
 
 <body>
 
-<!-- TELA DE ORIENTAÇÃO -->
-<section class="orientation-gate jurema-gate" id="orientationGate">
+<!-- TELA DE ENTRADA -->
+<section class="orientation-gate" id="orientationGate" style="position:fixed;inset:0;width:100%;height:100%;padding:12px;box-sizing:border-box;z-index:9999;">
+  <div class="gate-card" style="width:min(92%,520px);max-height:90%;overflow-y:auto;box-sizing:border-box;padding:20px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;">
 
-  <div class="jurema-gate-content">
+    <div class="gate-brand" style="font-size:16px;margin-bottom:4px;">
+      JUREMA — do pasto ao DNA
+    </div>
 
-    <div class="jurema-gate-card">
+    <img class="gate-mascot" src="assets/jurema-personagem.png" alt="Jurema" draggable="false">
 
-      <div class="jurema-gate-decoration">
-        ✦ CIÊNCIA E AVENTURA ✦
+    <h1 id="gateTitle" style="font-size:clamp(15px,3.8vw,23px);white-space:nowrap;text-align:center;margin:6px 0 14px;">
+      Prepare-se para a aventura!
+    </h1>
+
+    <div class="phone-art" aria-label="Gire o celular da posição vertical para a horizontal" style="display:flex;justify-content:center;align-items:center;gap:12%;width:100%;margin:8px auto 14px;">
+
+      <div class="phone-step" style="width:32%;min-height:95px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;">
+        <svg viewBox="0 0 60 100" role="img" aria-label="Celular em pé" style="width:30px;height:50px;">
+          <rect x="2" y="2" width="56" height="96" rx="9" fill="#fffdf3" stroke="#286b3b" stroke-width="4"/>
+          <rect x="7" y="7" width="46" height="86" rx="5" fill="#e9f3dc"/>
+          <circle cx="30" cy="88" r="2" fill="#286b3b"/>
+        </svg>
+        <small>Em pé</small>
       </div>
 
-      <h1>Prepare-se para<br>a aventura!</h1>
+      <b aria-hidden="true" style="font-size:22px;">↻</b>
 
-      <div class="jurema-gate-character">
-        <img
-          src="assets/jurema-personagem.png"
-          alt="Jurema"
-          draggable="false"
-        >
-      </div>
-
-      <div class="jurema-gate-phone">
-
-        <div class="phone-portrait">
-          <svg viewBox="0 0 60 100" role="img" aria-label="Celular em pé">
-            <rect x="2" y="2" width="56" height="96" rx="9"/>
-            <rect x="7" y="7" width="46" height="86" rx="5"/>
-            <circle cx="30" cy="88" r="2"/>
-          </svg>
-        </div>
-
-        <div class="phone-arrow">↻</div>
-
-        <div class="phone-landscape">
-          <svg viewBox="0 0 100 60" role="img" aria-label="Celular deitado">
-            <rect x="2" y="2" width="96" height="56" rx="9"/>
-            <rect x="7" y="7" width="86" height="46" rx="5"/>
-            <circle cx="88" cy="30" r="2"/>
-          </svg>
-        </div>
-
-      </div>
-
-      <p class="jurema-gate-message">
-        Vire seu celular ou tablet<br>
-        para jogar na
-      </p>
-
-      <strong class="jurema-gate-horizontal">
-        HORIZONTAL!
-      </strong>
-
-      <div class="jurema-gate-footer">
-        🌱 DO PASTO AO DNA 🌱
+      <div class="phone-step" style="width:32%;min-height:95px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;">
+        <svg viewBox="0 0 100 60" role="img" aria-label="Celular deitado" style="width:50px;height:30px;">
+          <rect x="2" y="2" width="96" height="56" rx="9" fill="#fffdf3" stroke="#286b3b" stroke-width="4"/>
+          <rect x="7" y="7" width="86" height="46" rx="5" fill="#e9f3dc"/>
+          <circle cx="88" cy="30" r="2" fill="#286b3b"/>
+        </svg>
+        <small>Deitado</small>
       </div>
 
     </div>
 
-    <button id="tryLandscape" class="jurema-gate-button" type="button">
-      <span aria-hidden="true">⛶</span>
-      ENTRAR NO JOGO
+    <p style="font-size:clamp(12px,3vw,16px);margin:8px 0 14px;text-align:center;">
+      Para aproveitar melhor o jogo, gire seu celular para a posição horizontal.
+    </p>
+
+    <button class="gate-button" id="tryLandscape" type="button" style="width:100%;max-width:380px;">
+      Clique aqui
     </button>
 
-    <p id="gateHelp" class="jurema-gate-help" role="status" aria-live="polite">
-      Toque em “Entrar no jogo”. Se a tela não girar, vire o aparelho.
+    <p class="gate-help" id="gateHelp" role="status" aria-live="polite" style="font-size:12px;margin:12px 0 0;text-align:center;">
+      A aventura vai começar!
     </p>
 
   </div>
-
 </section>
 
 <!-- MENU PRINCIPAL DO JOGO -->
@@ -87,18 +69,9 @@
 
   <section class="game-stage">
 
-    <img
-      class="scene"
-      src="assets/cenario.png"
-      alt="Paisagem ilustrada com pasto, árvore e laboratório de Ciências"
-    >
+    <img class="scene" src="assets/cenario.png" alt="Paisagem ilustrada com pasto, árvore e laboratório de Ciências">
 
-    <img
-      class="mascot"
-      src="assets/jurema-personagem.png"
-      alt="Jurema, a vaca palito original"
-      draggable="false"
-    >
+    <img class="mascot" src="assets/jurema-personagem.png" alt="Jurema, a vaca palito original" draggable="false">
 
     <nav class="main-menu" aria-label="Menu principal">
 
@@ -123,13 +96,11 @@
       </button>
 
     </nav>
-
   </section>
 </main>
 
 <!-- JANELA DE INFORMAÇÕES -->
 <div class="modal-backdrop" id="infoModal" hidden>
-
   <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
 
     <button class="close-button" type="button" data-close aria-label="Fechar">×</button>
@@ -147,7 +118,6 @@
 
 <!-- JANELA DE LOGIN -->
 <div class="modal-backdrop" id="loginModal" hidden>
-
   <section class="dialog login-dialog" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
 
     <button class="close-button" type="button" data-close aria-label="Fechar">×</button>
@@ -166,37 +136,20 @@
 
       <label id="identityLabel" for="identityInput">RA</label>
 
-      <input
-        id="identityInput"
-        name="identity"
-        type="text"
-        autocomplete="username"
-        placeholder="Digite seu RA"
-        required
-      >
+      <input id="identityInput" name="identity" type="text" autocomplete="username" placeholder="Digite seu RA" required>
 
       <label for="passwordInput">Senha</label>
 
-      <input
-        id="passwordInput"
-        name="password"
-        type="password"
-        autocomplete="current-password"
-        placeholder="Digite sua senha"
-        required
-      >
+      <input id="passwordInput" name="password" type="password" autocomplete="current-password" placeholder="Digite sua senha" required>
 
-      <button class="primary-button submit-button" type="submit">
-        Entrar
-      </button>
+      <button class="primary-button submit-button" type="submit">Entrar</button>
 
     </form>
 
     <p class="form-feedback" id="loginFeedback" role="status" aria-live="polite"></p>
 
     <p class="form-note">
-      Use o RA ou e-mail e a senha previamente cadastrados.
-      A validação desses dados será ativada quando o sistema de autenticação for conectado.
+      Use o RA ou e-mail e a senha previamente cadastrados. A validação desses dados será ativada quando o sistema de autenticação for conectado.
     </p>
 
   </section>
@@ -339,6 +292,8 @@ document.getElementById('loginForm').addEventListener('submit', event => {
 
 let startRequested = false;
 
+const gate = document.getElementById('orientationGate');
+const game = document.getElementById('gameViewport');
 const startButton = document.getElementById('tryLandscape');
 const help = document.getElementById('gateHelp');
 
@@ -358,6 +313,64 @@ function updateOrientationGate() {
   } else {
 
     document.body.classList.remove('game-ready');
+    help.textContent = 'Gire o celular para a horizontal para abrir o jogo.';
+
+  }
+
+}
+
+
+/* CLIQUE PARA INICIAR */
+
+startButton.addEventListener('click', async () => {
+
+  startRequested = true;
+
+  if (!isLandscape()) {
+
+    help.textContent = 'Gire o celular para a horizontal.';
+
+    try {
+      await screen.orientation?.lock?.('landscape');
+    } catch (error) {}
+
+    updateOrientationGate();
+    return;
+
+  }
+
+  document.body.classList.add('game-ready');
+
+  help.textContent = 'A aventura vai começar!';
+
+  try {
+    if (document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen();
+    }
+  } catch (error) {}
+
+});
+
+
+/* DETECTA A MUDANÇA DE ORIENTAÇÃO */
+
+window.addEventListener('resize', updateOrientationGate);
+window.addEventListener('orientationchange', updateOrientationGate);
+
+if (screen.orientation?.addEventListener) {
+  screen.orientation.addEventListener('change', updateOrientationGate);
+}
+
+
+/* ESTADO INICIAL */
+
+updateOrientationGate();
+
+</script>
+
+</body>
+</html>
+ment.body.classList.remove('game-ready');
     help.textContent = 'Gire o celular para a horizontal para abrir o jogo.';
 
   }
