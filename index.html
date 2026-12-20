@@ -137,23 +137,49 @@
       loginFeedback.textContent = 'A interface recebeu os dados, mas a autenticação ainda não está conectada. Nenhum dado foi enviado ou validado.';
     });
 
+    // A apresentação é sempre a primeira tela. O jogo só é liberado
+    // depois do clique do usuário e quando o aparelho estiver em paisagem.
+    let startRequested = false;
+    const isLandscape = () => window.matchMedia('(orientation: landscape)').matches;
+    function updateOrientationGate() {
+      if (startRequested && isLandscape()) {
+        document.body.classList.add('game-ready');
+      } else {
+        document.body.classList.remove('game-ready');
+      }
+    }
+    window.addEventListener('resize', updateOrientationGate);
+    window.addEventListener('orientationchange', updateOrientationGate);
+    if (screen.orientation && screen.orientation.addEventListener) {
+      screen.orientation.addEventListener('change', updateOrientationGate);
+    }
+
     document.getElementById('tryLandscape').addEventListener('click', async () => {
       const help = document.getElementById('gateHelp');
-      help.textContent = 'Tentando ativar a tela cheia e a orientação horizontal…';
+      startRequested = true;
+      help.textContent = 'Preparando sua aventura…';
       try {
         if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
           await document.documentElement.requestFullscreen();
         }
-        if (screen.orientation && screen.orientation.lock) {
+      } catch (error) {
+        // Alguns navegadores não permitem tela cheia; a rotação manual continua válida.
+      }
+      try {
+        if (screen.orientation && screen.orientation.lock && !isLandscape()) {
           await screen.orientation.lock('landscape');
-          help.textContent = 'Pronto! A tela será exibida na horizontal.';
-        } else {
-          help.textContent = 'Seu navegador não permite girar automaticamente. Ative a rotação automática e vire o celular para a horizontal.';
         }
       } catch (error) {
-        help.textContent = 'Não foi possível girar automaticamente. Ative a rotação automática do aparelho e vire-o para a horizontal.';
+        // O bloqueio de orientação não é aceito em todos os aparelhos/navegadores.
+      }
+      updateOrientationGate();
+      if (document.body.classList.contains('game-ready')) {
+        help.textContent = 'A aventura vai começar!';
+      } else {
+        help.textContent = 'Agora gire o celular para a horizontal. Assim que a tela ficar deitada, o jogo será aberto.';
       }
     });
+    updateOrientationGate();
   </script>
 </body>
 </html>
